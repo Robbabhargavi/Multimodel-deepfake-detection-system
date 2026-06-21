@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Detect</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script>
+
+function previewFile() {
+
+    const file = document.querySelector('input[type=file]').files[0];
+
+    const img = document.getElementById("imgPreview");
+    const video = document.getElementById("videoPreview");
+    const audio = document.getElementById("audioPreview");
+
+    img.style.display = "none";
+    video.style.display = "none";
+    audio.style.display = "none";
+
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    if (file.type.startsWith("image")) {
+
+        img.src = url;
+        img.style.display = "block";
+
+    }
+
+    else if (file.type.startsWith("video")) {
+
+        video.src = url;
+        video.style.display = "block";
+
+    }
+
+    else if (file.type.startsWith("audio")) {
+
+        audio.src = url;
+        audio.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+</head>
+
+<body class="main-bg">
+
+<div class="sidebar">
+
+<h2>Deepfake AI</h2>
+
+<a href="/dashboard">Dashboard</a>
+<a href="/detect">Detect</a>
+<a href="/logout">Logout</a>
+
+</div>
+
+
+<div class="main">
+
+<h1 class="title">Upload File for Deepfake Detection</h1>
+
+<p class="desc">
+Upload image, video, or audio to check whether it is REAL or FAKE
+</p>
+
+<div class="card">
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+<input type="file" name="file" onchange="previewFile()" required>
+
+<br><br>
+
+<!-- Preview -->
+
+<img id="imgPreview" width="250" style="display:none">
+
+<video id="videoPreview" width="250" controls style="display:none"></video>
+
+<audio id="audioPreview" controls style="display:none"></audio>
+
+<br><br>
+
+<button type="submit">Detect</button>
+
+</form>
+
+{% if prediction %}
+
+<h3>Result : {{ prediction }}</h3>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
